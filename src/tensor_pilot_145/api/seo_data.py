@@ -45,8 +45,14 @@ async def analyze_keyword(request: Dict[str, Any], background_tasks: BackgroundT
         raise HTTPException(status_code=400, detail="keyword is required")
 
     # For simulation, use static data based on keyword
-    # Respect the limit parameter; default to 10 if not specified
+    # Respect the limit parameter; default to 10 if not specified or invalid
     limit = request.get("limit", 10)
+    try:
+        limit = int(limit)
+        if limit < 1:
+            limit = 10
+    except (ValueError, TypeError):
+        limit = 10
     # Build serp_results respecting the limit
     base_results = [
         {"title": f"Result for {keyword} {i+1}", "url": f"https://example.com/result{i+1}"}
