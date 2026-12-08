@@ -51,6 +51,8 @@ async def analyze_keyword(request: Dict[str, Any], background_tasks: BackgroundT
         limit = int(limit)
         if limit < 1:
             limit = 10
+        if limit > 10:
+            limit = 10
     except (ValueError, TypeError):
         limit = 10
     # Build serp_results respecting the limit
